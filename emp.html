@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+    <title>Document</title>
+</head>
+<body>
+    <nav class="navbar navbar-dark bg-dark p-4">
+    <a href="" class="navbar-brand">Employee Portal</a>
+   </nav>
+    <section>
+<h3>Employees:-</h3>
+<p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Nulla iste quasi nostrum, obcaecati sapiente pariatur a explicabo corporis alias odit accusantium quo, quaerat neque architecto ad maxime maiores iusto consequatur.</p>
+    </section>
+    <div class="d-flex justify-content-evenly">
+        <button class="btn btn-dark" id="All-emp">All Employees</button>
+        <button class="btn btn-dark" id="fe-emp">Female Employees</button>
+        <button class="btn btn-dark" id="me-emp">male Employees</button>
+    </div>
+
+    <table class="table text-center mt-5">
+        <thead>
+            <tr>
+                <th>empid</th>
+                <th>empname</th>
+                <th>gender</th>
+                <th>salary</th>
+            </tr>
+        </thead>
+        <tbody id="tbody">
+           
+        </tbody>
+    </table>
+    <script>
+        let Employees=[
+            {empid:"101",empname:"rakshitha",gender:"female",sal:30000},
+            {empid:"102",empname:"rashmika",gender:"female",sal:50000},
+            {empid:"103",empname:"madhu",gender:"male",sal:40000},
+            {empid:"104",empname:"maha",gender:"female",sal:70000},
+            {empid:"105",empname:"sahana",gender:"female",sal:80000},
+            {empid:"106",empname:"harsha",gender:"male",sal:520000},
+            {empid:"107",empname:"karthik",gender:"male",sal:90000},
+            {empid:"108",empname:"ramya",gender:"female",sal:550000}
+
+
+        ]
+        let allemp=document.getElementById('All-emp');
+        let female=document.getElementById('fe-emp');
+        let male=document.getElementById('me-emp');
+        let tbody=document.getElementById('tbody');
+        
+      
+        allemp.addEventListener('click',function(){
+            display(Employees);
+        })
+        male.addEventListener('click',function(){
+            display(maleEmp);
+        })
+        female.addEventListener('click',function(){
+            display(femaleEmp);
+        })
+
+        let maleEmp=Employees.filter((employees)=>
+    {
+        if(employees.gender=="male")
+        return employees
+    })
+    let femaleEmp=Employees.filter((employees)=>
+    {
+        if(employees.gender=="female")
+        return employees
+    })
+
+        function display(arr){
+            let output=``;
+             arr.forEach((employees) => {
+            output+=`<tr>
+            <td>${employees.empid}</td>
+            <td>${employees.empname}</td>
+            <td>${employees.gender}</td>
+            <td>${employees.sal}</td>
+             </tr> `  
+             });
+             tbody.innerHTML=output;
+            }
+            serachEle.addEventListener('keyup',function()
+            {
+                let s=serachEle.value;
+                s=s.trim().toLowerCase();
+                
+                let res=Employees.filter((ele)=>{
+                    ele.empname=ele.empname.trim().toLowerCase();
+                    if(ele.empname.startsWith(s))
+                    return ele;
+                })
+                display(res)
+            })
+    </script>
+</body>
+</html>
